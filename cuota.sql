@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS active_work (
+  owner TEXT NOT NULL, id TEXT NOT NULL, expires INTEGER NOT NULL,
+  PRIMARY KEY(owner,id)
+);
+CREATE INDEX IF NOT EXISTS expiry ON active_work(expires);
+CREATE TABLE IF NOT EXISTS traffic (
+  bucket INTEGER NOT NULL, visitor TEXT NOT NULL, calls INTEGER NOT NULL,
+  PRIMARY KEY(bucket,visitor)
+);
+CREATE TABLE IF NOT EXISTS daily (
+  day INTEGER PRIMARY KEY, salt TEXT NOT NULL
+);

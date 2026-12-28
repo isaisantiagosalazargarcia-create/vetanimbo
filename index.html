@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23bba8ff' d='M1 5h9l6 14 7-14h8L19 28h-6z'/%3E%3C/svg%3E">
+<title>VetaNimbo · Taller creativo</title>
+<meta name="description" content="Explora ideas en español. Crea modelos 3D, prueba HTML y genera imágenes desde tu navegador.">
+<meta name="theme-color" content="#101018">
+<link rel="canonical" href="https://vetanimbo.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="VetaNimbo · Taller creativo">
+<meta property="og:description" content="Del chat al modelo 3D. Prueba código, crea imágenes y descarga tus diseños desde el navegador.">
+<meta property="og:url" content="https://vetanimbo.pages.dev/">
+<meta property="og:image" content="https://vetanimbo.pages.dev/portada.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--bg:#111216;--panel:#191a20;--border:#ffffff19;--pale:#aaaab6;--accent:#bab1ff;--white:#fafaff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--white)}
+body,h1,h2,p{margin:0}body{height:100dvh;overflow:hidden;display:flex}
+button,textarea,input,select{font:inherit;color:inherit}button{font-size:.92rem;border:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:9px 13px;cursor:pointer;background:transparent;border-radius:11px;transition:background .18s}button:hover{background:#ffffff0e;color:white}button:disabled{opacity:.48;cursor:default}svg{display:block;flex:none;width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #b6a2fc}small,.muted{color:var(--pale)}[hidden]{display:none!important}
+aside{display:flex;flex-direction:column;width:262px;flex:none;background:#0c0d10;border-right:1px solid var(--border);padding:20px 14px 14px;z-index:3}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px;margin:3px 0 30px;font-weight:630;font-size:1.22rem;letter-spacing:-.8px}.mark{width:31px;height:31px;stroke:none}
+.nav{justify-content:flex-start;width:100%;color:#cecfd9;padding:11px 12px;gap:12px}
+#new{background:#24252d;color:#fff;border:1px solid #ffffff0d;margin-bottom:6px}#new:hover{background:#32333d}kbd{margin-left:auto;font-family:inherit;font-size:.78rem;color:#a5a5b2}
+#list{flex:1;overflow:auto;scrollbar-width:thin}.label{font-size:.8rem;color:#8d8f9c;margin:24px 12px 9px}.history{text-align:left;padding:10px 12px;justify-content:start;width:100%;color:#d2d3d9}.clip{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.active{background:#202129}
+#empty{font-size:.87rem;padding:0 12px;color:#868794}.sep{border-top:1px solid var(--border);margin:12px 2px}
+.identity{display:flex;gap:11px;align-items:center;padding:8px 10px 3px;font-size:.9rem}.identity small{display:block;font-size:.78rem}.account{border-radius:50%;background:#29263a;display:grid;place-items:center;color:#cec8ff;width:34px;height:34px;font-size:.82rem}
+main{flex:1;min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 35%,#1c1b292e,transparent 62%)}.row,header{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}header{padding:16px 24px;height:76px;flex:none}
+#title{font-size:.92rem;color:#ceced8;max-width:33vw}.btnicon{padding:10px;color:#bbbcc7}.push{margin-left:auto}.private{font-size:.84rem;color:var(--pale);display:flex;gap:7px;align-items:center}.private svg{width:15px}
+#feed{overflow-y:auto;flex:1;padding:12px 24px 0;scroll-behavior:smooth}.wide{max-width:770px;width:100%;margin:auto}
+#home{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:0 24px 9vh;overflow:auto}
+#hero{text-align:center}#orb{display:block;width:240px;max-width:100%;height:180px;margin:0 auto -4px}
+h1{font-size:clamp(2rem,3.3vw,3.15rem);font-weight:540;letter-spacing:-.054em;line-height:1.15}
+#composer{margin:30px auto 0}.chatting #home{flex:none;overflow:visible;padding:12px 24px 19px}.chatting #composer{margin-top:0}
+.composer{padding:18px 14px 12px;background:#1d1f26;border:1px solid #3b3c46;border-radius:22px;box-shadow:0 10px 32px #0002}.composer:focus-within{border-color:#605c79}
+textarea,input{outline:0}textarea{resize:vertical}.composer textarea{display:block;border:none;background:none;width:100%;padding:2px 8px 7px;resize:none;min-height:63px;max-height:26vh;font-size:1.05rem}
+::placeholder{color:#92929e}#send{border-radius:50%;background:#c7bcff;color:#211b38;width:42px;height:42px;padding:0;flex:none}#send:disabled{background:#343540;color:#b8b8c2;opacity:1}#send:not(:disabled):hover{background:#e3dcff}
+#engine{font-size:.86rem;padding:7px 10px;background:#292b34;max-width:47%;gap:7px}#engine svg{width:16px}
+#modes{display:flex;gap:2px}#modes button{color:var(--pale);font-size:.87rem;padding:7px 10px}#modes button.on{background:#353146;color:#d6ceff}
+#shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:21px}#shortcuts button{font-size:.88rem;color:#d0d1db;border:1px solid var(--border);border-radius:22px;padding:9px 15px}#shortcuts svg{color:var(--t);width:17px}
+#notice{text-align:center;margin:18px auto 0;color:#91919f;font-size:.8rem}
+#notice button{color:#b7b4c9;padding:0 3px;text-decoration:underline;font-size:inherit}
+.question{background:#2b2c37;display:block;margin:8px 0 21px auto;width:fit-content;max-width:88%;border-radius:20px 20px 4px 20px;padding:13px 19px;white-space:pre-wrap}
+.question,.answer{overflow-wrap:anywhere}.answer{white-space:pre-wrap;line-height:1.68;padding:10px 0}.answer pre{padding:15px;background:#08090c;overflow:auto;border:1px solid var(--border);border-radius:12px;font:14px/1.5 Menlo,monospace;white-space:pre-wrap}
+.sender{font-size:.88rem;font-weight:600}.sender svg{width:23px}.sender small{font-weight:400;font-size:.79rem}
+.tiny button{color:#a5a6b4;font-size:.8rem;padding:6px 7px}.tiny button svg{width:16px}.tiny{gap:1px;flex-wrap:wrap}.turn{padding:8px 0 25px}
+.shot{width:min(100%,440px);display:block;border-radius:16px;margin:14px 0}.answer a,a{color:#bdb5ff}
+.wait{display:flex;align-items:center;gap:10px;color:#cbc5fa;padding:16px 0;font-size:.95rem}.spinner{width:14px;height:14px;display:inline-block;border-radius:50%;border:2px solid #a795f54d;border-top-color:#c4b6ff;animation:move 1s linear infinite}@keyframes move{to{transform:rotate(360deg)}}
+dialog{background:#1c1d25;color:inherit;border:1px solid #ffffff24;border-radius:20px;padding:23px;width:min(470px,94vw);max-height:88dvh;overflow:auto;box-shadow:0 16px 80px #0008}
+dialog::backdrop,#veil{background:#050609a6;backdrop-filter:blur(5px)}dialog h2{font-weight:560;letter-spacing:-.03em;font-size:1.25rem}dialog p,dialog label{color:#c6c6d2;font-size:.95rem;margin:16px 0;display:block}
+dialog textarea,dialog input{background:#111217;width:100%;border-radius:10px;border:1px solid #42414e;padding:11px;margin:4px 0 12px}.solid{background:#c7bcff;color:#211b38;font-weight:600}.solid:hover{background:#ddd5ff;color:#13131b}
+.danger,.error{color:#ffb6b9}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px;flex-wrap:wrap}.model{display:block;text-align:left;width:100%;padding:13px;overflow-wrap:anywhere}.model small{display:block;margin-top:4px}.model.active{background:#38314b}.example{padding:9px 2px;border-top:1px solid var(--border);overflow-wrap:anywhere;font-size:.89rem}.example small{display:block;white-space:pre-wrap}.example button{padding:6px}
+#flash{position:fixed;top:17px;left:50%;transform:translateX(-50%);z-index:6;max-width:92%;width:max-content;background:#343040;padding:11px 18px;border-radius:12px;box-shadow:0 7px 30px #0004}
+.collapsed aside{display:none}#veil{display:none}#mini{display:none}#topMark{display:none}
+@media(max-width:760px){aside{position:fixed;inset:0 auto 0 0;width:min(300px,88vw);display:none}.show aside{display:flex}.show #veil{display:block;position:fixed;inset:0;z-index:2}#mini{display:flex}header{padding:10px 8px;height:60px;gap:2px}#home,.chatting #home{padding:0 13px 12px}#feed{padding:0 16px}#title{max-width:44vw}#orb{height:142px;width:190px}#shortcuts{gap:7px}#shortcuts button{padding:8px 12px;font-size:.81rem}#engine{max-width:37%}.composer{padding:13px 8px 9px;border-radius:19px}#notice{font-size:.75rem;margin-top:12px}#modes button{padding:8px}.composer .row{gap:3px}#send{height:38px;width:38px}.private{display:none}.sender small{max-width:56%}#topMark{display:flex}#topMark svg{width:22px}}@media(max-height:650px){#home:not(.chatting #home){justify-content:start;padding-bottom:10px}#orb{height:110px;width:146px}#composer{margin-top:18px}}
+@media(max-width:420px){#modes button{padding:7px 6px;font-size:.8rem;gap:4px}#engine{max-width:33%;font-size:.8rem;padding:7px;gap:2px}#shortcuts{gap:5px}#shortcuts button{padding:8px 10px}#notice{font-size:.76rem}}
+#empty{line-height:1.5}
+/*STUDIO*/
+#notice a{color:#bdb4e3}.chatting #notice{display:none}
+@media(max-width:680px){#shortcuts:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:365px;gap:8px}#shortcuts button,#shortcuts button:last-child{font-size:.8rem;gap:8px;padding:9px 5px}#notice{font-size:clamp(.66rem,2.95vw,.8rem)}}
+</style>
+<body>
+<aside>
+<div class="brand"><span data-logo></span>VetaNimbo<button id="collapse" data-icon="panel" title="Ocultar panel" class="btnicon push"></button></div>
+<button class="nav workspace" id="spaces"><span class="account" data-icon="grid"></span><span class="clip" id="spaceName">Personal</span><span class="push" data-icon="down"></span></button>
+<div class="navscroll">
+<button id="new" class="nav" data-icon="edit">Nuevo chat<kbd>⌘ K</kbd></button>
+<button id="search" class="nav" data-icon="search">Buscar chats</button>
+<button id="gallery" class="nav" data-icon="image">Biblioteca</button>
+<button id="review" class="nav" data-icon="code">Revisar código</button>
+<button id="createModel" class="nav" data-icon="memory">Crear modelos</button>
+<button id="extensions" class="nav" data-icon="grid">Complementos</button>
+<div class="row between label">Proyectos<button id="addProject" title="Nuevo proyecto" class="btnicon" data-icon="plus"></button></div>
+<div id="projects"></div>
+<div class="label" id="recent">Recientes</div><div id="list"></div>
+</div>
+<div class="foot"><button class="nav" id="memory" data-icon="memory">Memoria</button>
+<button class="nav" id="more" data-icon="more">Más<span class="push" data-icon="up"></span></button>
+</div>
+</aside><div id="veil"></div>
+<main><header>
+<button class="btnicon" id="toggle" title="Abrir panel" data-icon="panel"></button><span id="topMark" data-logo></span>
+<button class="crumb clip" id="crumb"><span class="clip" id="title">Personal</span><span data-icon="down"></span></button>
+<button class="btnicon" id="manage" data-icon="more" title="Opciones del chat" hidden></button>
+<span class="push"></span><button id="connection"><i></i><span id="statusText">Conectando</span></button>
+<button class="btnicon" id="mini" data-icon="plus" title="Nuevo chat"></button>
+<button class="btnicon" title="Información y privacidad" data-icon="lock" id="about"></button></header>
+<nav id="rooms" aria-label="Pestañas de conversación" hidden></nav>
+<section id="feed" hidden><div id="turns" class="wide" aria-live="polite"></div></section>
+<section id="home">
+<div id="hero"><div id="art"><canvas id="orb" width="1440" height="432" aria-hidden="true"></canvas></div>
+<h1>¿Qué vamos a crear?</h1></div>
+<div id="composer" class="wide">
+<div class="composer" id="composerBox">
+<div class="row" id="context" hidden></div>
+<button type="button" id="studioChip" hidden></button><div id="filePreview" hidden></div><div id="during" hidden><span id="changeHint">Aplica el cambio reiniciando la respuesta</span><button type="button" id="patchNow">Aplicar ahora</button><button type="button" id="sendLater">Enviar después</button></div><button id="recover" type="button" hidden></button><textarea id="ask"  rows="2" placeholder="Pregunta, imagina o escribe código…" aria-label="Mensaje"></textarea>
+<div class="row"><button id="attach" class="btnicon" data-icon="plus" title="Añadir archivo o herramienta"></button>
+<button class="btnicon" id="paper" title="Adjuntar imagen, audio, video o archivo" data-icon="clip"></button><input type="file" id="file" accept="image/*,audio/*,video/*,.heic,.mkv,.mov,.opus,.webm,.txt,.md,.js,.mjs,.json,.ts,.tsx,.jsx,.py,.lua,.luau,.css,.html,.swift,.c,.cpp,.cs,.rs,.go,.java,.rb,.sh,.php,.diff,.patch,.sql,.csv,.glb,.gltf" hidden>
+<button id="engine"><span id="current" class="clip">Veta-Plus 1.3</span><span id="levelShort"></span><span data-icon="down"></span></button>
+<span class="push clip" id="hint"></span>
+<button id="send" title="Enviar" aria-label="Enviar" disabled></button></div></div>
+<div id="shortcuts"></div><div id="favorites"></div><div id="notice">Beta pública · Historial en este navegador · <a target="_blank" rel="noopener" href="https://github.com/isaisantiagosalazargarcia-create/vetanimbo">GitHub</a></div>
+</div></section></main>
+<dialog id="modal"><div class="row between"><h2 id="heading"></h2><button id="close" title="Cerrar" class="btnicon" data-icon="close"></button></div><div id="content"></div><div class="error" id="modalError" role="alert"></div></dialog>
+<div id="flash" role="status" hidden></div>
+<script src="/veta.js"></script></body></html>

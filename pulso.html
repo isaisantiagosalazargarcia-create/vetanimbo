@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulso · VetaNimbo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#242139 0,transparent 65%),#0b0b13;color:#f6f4ff;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh}main{width:min(520px,100vw);padding:12px 18px 14px}button,select{color:inherit;font:inherit;cursor:pointer;border:1px solid #ffffff20;border-radius:12px;background:#242335;padding:9px 14px}button:hover,button:focus-visible{border-color:#bdb4ff}button:disabled{opacity:.45}header,.line,#keys,footer,.options{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:1.35rem;font-weight:750;letter-spacing:-.045em;margin:0}h1 i{font-style:normal;color:#96ebd8;margin-right:.4em}header span,.micro,small{font-size:.72rem;color:#a8a8c1;letter-spacing:.07em}header span{margin-left:7px}#pause{font-size:.8rem;padding:7px 12px}.line{display:grid;grid-template-columns:1fr 1fr 1fr;margin:10px 1px;font-variant-numeric:tabular-nums}.line>div:last-child{text-align:right}.line>div:nth-child(2){text-align:center}.line b{font-size:1.32rem;display:block;line-height:1.25;letter-spacing:-.03em}.line span{text-transform:uppercase;font-size:.64rem;letter-spacing:.15em;color:#aaa7c1}
+#stage{position:relative;border:1px solid #ffffff19;border-radius:22px;overflow:hidden;background:#12111f;height:clamp(230px,calc(100dvh - 235px),600px);box-shadow:inset 0 0 50px #0006}canvas{width:100%;height:100%;display:block}#panel{position:absolute;inset:0;background:linear-gradient(#0d0d1980,#141426e8 68%,#0d0d1955);text-align:center;padding:14px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}#panel[hidden]{display:none}h2{margin:0;font-size:clamp(26px,6vh,42px);letter-spacing:-.055em;line-height:1.02}p{margin:0;color:#ccc9df;font-size:.88rem;line-height:1.5;max-width:300px}#play{background:#acffe8;color:#10241f;border:0;font-weight:730;padding:12px 32px;border-radius:30px;font-size:1rem}.options select{font-size:.82rem}#keys{margin:10px 0;touch-action:none;user-select:none}#keys button{flex:1;height:58px;font-weight:740;font-size:1.15rem;color:var(--c);background:color-mix(in srgb,var(--c) 8%,#121220);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);box-shadow:inset 0 -3px var(--c);touch-action:none}#keys button.on{background:var(--c);color:#11111c;transform:translateY(2px)}#keys button small{font-size:.65rem;opacity:.72;color:inherit;margin-left:6px;letter-spacing:0}footer{font-size:.73rem;color:#b7b5cb}#again,#audio{font-size:.76rem;padding:6px 9px}#timer{font-variant-numeric:tabular-nums}progress{width:100%;height:3px;display:block;border:0;accent-color:#98f4de;margin-bottom:9px}progress::-webkit-progress-bar{background:#282938}progress::-webkit-progress-value{background:#98f4de}
+@media(max-height:580px){main{padding:6px 12px}.line{margin:3px}.line b{font-size:1.1rem}#panel{gap:7px}#stage{height:max(215px,calc(100dvh - 191px))}#keys button{height:43px}#keys{margin:6px 0}#panel p{font-size:.78rem}#play{padding:8px 24px}}
+</style></head>
+<body><main><header><h1><i>Ⅱ∕</i>Pulso<span>01</span></h1><button id="pause" disabled>Pausa</button></header>
+<div class="line"><div><span>Puntos</span><b id="points">0</b></div><div><span>Racha</span><b id="combo">×0</b></div><div><span>Precisión</span><b id="accuracy">—</b></div></div>
+<progress id="bar" value="0" max="1"></progress>
+<div id="stage"><canvas id="track" aria-label="Cuatro carriles de notas"></canvas>
+<section id="panel"><small id="eyebrow">RITMO · 30 S</small><h2 id="headline">Sigue el pulso</h2><p id="notice">Pulsa D, F, J o K cuando la nota cruce la línea. En móvil, toca la tecla de su color.</p><div class="options"><select aria-label="Dificultad" id="level"><option value="0">Suave</option><option value="1" selected>Normal</option><option value="2">Rápido</option></select></div><button id="play">Jugar</button></section></div>
+<div id="keys"></div>
+<footer><button id="audio">Sonido activo</button><span id="timer">30 s</span><button id="again">Reiniciar</button></footer></main>
+<script>
+const $=id=>document.getElementById(id),canvas=$('track'),ctx=canvas.getContext('2d'),names=['D','F','J','K'],tones=['Do','Re','Mi','Sol'],col=['#78e8d3','#86baff','#c5a0ff','#ff9bb4']
+let notes=[],particles=[],mode='idle',started=0,elapsed=0,scrollTime=1700,score=0,streak=0,best=0,hit=0,failed=0,total=0,feedback='',lastTime=-999,tag='#fff',sound=true,audio=null,w=1,h=1,flashes=[0,0,0,0],round=30000
+function size(){const r=canvas.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);paint()}
+function tone(i){if(!sound||!audio)return;const t=audio.currentTime,o=audio.createOscillator(),v=audio.createGain();o.frequency.value=[261.63,293.66,329.63,392][i];v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.14,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(v).connect(audio.destination);o.start(t);o.stop(t+.36)}
+function unlock(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}}
+function stats(){ $('points').textContent=score.toLocaleString('es-MX');$('combo').textContent='×'+streak;$('accuracy').textContent=hit+failed?Math.round(hit*100/(hit+failed))+'%':'—'}
+function start(){
+ unlock();score=streak=hit=failed=best=0;elapsed=0;notes=[];particles=[];lastTime=-999;
+ const difficulty=+$('level').value;scrollTime=[1950,1560,1240][difficulty];const interval=[850,625,420][difficulty];
+ let last=-1;
+ for(let t=2050;t<round-450;t+=interval){
+  const lane=(last+1+Math.floor(Math.random()*3))%4;notes.push({lane,t});last=lane
+ }
+ total=notes.length;stats();mode='playing';$('panel').hidden=true;$('pause').disabled=false;$('pause').textContent='Pausa';started=performance.now();tick()
+}
+function finish(){
+ mode='done';$('bar').value=1;$('timer').textContent='0 s';$('panel').hidden=false;$('level').hidden=false;$('pause').disabled=true;
+ $('headline').textContent=hit===total&&failed===0?'¡Ronda perfecta!':'Fin de la ronda';$('eyebrow').textContent=score+' PUNTOS';
+ $('notice').textContent=hit+' de '+total+' notas · Racha máxima de '+best+' · '+$('accuracy').textContent+' de precisión';$('play').textContent='Otra ronda'
+}
+function pause(){
+ if(mode==='playing'){elapsed=performance.now()-started;mode='paused';cancelAnimationFrame(raf);$('panel').hidden=false;$('level').hidden=true;$('pause').textContent='Continuar';$('headline').textContent='Pausa';$('eyebrow').textContent='PULSO';$('notice').textContent='Tu racha se conserva.';$('play').textContent='Continuar'}
+ else if(mode==='paused'){started=performance.now()-elapsed;mode='playing';$('panel').hidden=true;$('pause').textContent='Pausa';tick()}
+}
+function feedbackAt(msg,color){feedback=msg;tag=color;lastTime=elapsed}
+function tap(i){
+ if(mode!=='playing')return
+ elapsed=performance.now()-started;flashes[i]=elapsed+115;tone(i)
+ const n=notes.find(n=>!n.done&&n.lane===i&&Math.abs(n.t-elapsed)<=172)
+ if(n){
+  n.done=true;streak++;hit++;best=Math.max(best,streak);const perfect=Math.abs(n.t-elapsed)<69
+  score+=(perfect?100:60)+5*Math.min(streak-1,20);feedbackAt(perfect?'Perfecto':'Bien',col[i])
+  for(let j=0;j<11;j++)particles.push({i,born:elapsed,vx:Math.random()*.22-.11,vy:Math.random()*.23+.08})
+ }else if(elapsed>1600){streak=0;failed++;feedbackAt('Fuera de tiempo','#ffb2be')}
+ stats()
+}
+const keys=names.map((k,i)=>{const b=document.createElement('button');b.style.setProperty('--c',col[i]);b.innerHTML=k+'<small>'+tones[i]+'</small>';b.onpointerdown=e=>{e.preventDefault();tap(i)};b.onclick=e=>{if(e.detail===0)tap(i)};$('keys').append(b);return b})
+document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;const i=names.indexOf(e.key.toUpperCase());if(i!==-1){e.preventDefault();tap(i)}if(e.code==='Space'&&['playing','paused'].includes(mode)){e.preventDefault();pause()}})
+function pill(x,y,b,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,b,Math.min(16,h*.045),9);ctx.fill()}
+function paint(){
+ const line=h*.824,gap=w/4
+ ctx.clearRect(0,0,w,h)
+ for(let i=0;i<4;i++){
+  const active=flashes[i]>elapsed;keys[i].classList.toggle('on',active)
+  const gradient=ctx.createLinearGradient(0,0,0,h);gradient.addColorStop(0,col[i]+'02');gradient.addColorStop(1,col[i]+(active?'60':'18'));ctx.fillStyle=gradient;ctx.fillRect(i*gap,0,gap,h)
+  ctx.fillStyle='#ffffff10';ctx.fillRect(i*gap,0,1,h)
+  ctx.strokeStyle=col[i]+'85';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(i*gap+9,line-10,gap-18,20,9);ctx.stroke()
+ }
+ ctx.fillStyle='#ffffff14';for(let j=0;j<9;j++)ctx.fillRect(0,(j+elapsed/540%1)*line/7,w,1)
+ ctx.fillStyle='#fcfaffaa';ctx.fillRect(0,line,w,2)
+ const sheet=mode==='idle'?Array.from({length:11},(_,k)=>({lane:[0,2,3,1][k%4],t:120+k*157})):notes;
+ for(const n of sheet){
+  const y=line*(1-(n.t-elapsed)/scrollTime);if(n.done||y< -10||y>h)continue
+  ctx.shadowColor=col[n.lane];ctx.shadowBlur=15;pill(n.lane*gap+11,y-7,gap-22,col[n.lane]);ctx.shadowBlur=0
+ }
+ particles=particles.filter(p=>elapsed-p.born<380);
+ for(const p of particles){const t=elapsed-p.born;ctx.fillStyle=col[p.i];ctx.globalAlpha=1-t/380;ctx.fillRect((p.i+.5)*gap+t*p.vx,line-t*p.vy+t*t*.00025,3,4)}
+ ctx.globalAlpha=1;ctx.textAlign='center';ctx.font='bold 19px system-ui'
+ if(elapsed-lastTime<455){ctx.fillStyle=tag;ctx.fillText(feedback,w/2,line-44)}
+ else if(elapsed<1620&&mode==='playing'){ctx.fillStyle='#ffffff';ctx.fillText('Prepárate',w/2,h*.4)}
+}
+let raf
+function tick(){
+ if(mode!=='playing')return
+ elapsed=performance.now()-started
+ for(const n of notes)if(!n.done&&elapsed>n.t+172){failed++;n.done=true;streak=0;feedbackAt('Se escapó','#ffb2be');stats()}
+ $('bar').value=Math.min(1,elapsed/round);$('timer').textContent=Math.max(0,Math.ceil((round-elapsed)/1000))+' s'
+ paint();if(elapsed>=round)finish();else raf=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>mode==='paused'?pause():start();$('pause').onclick=pause;
+$('again').onclick=()=>{cancelAnimationFrame(raf);flashes.fill(0);start()}
+$('audio').onclick=()=>{unlock();sound=!sound;$('audio').textContent=sound?'Sonido activo':'Silencio'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='playing')pause()})
+new ResizeObserver(size).observe(canvas);size()
+</script></body></html>
